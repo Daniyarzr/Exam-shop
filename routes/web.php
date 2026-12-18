@@ -11,7 +11,19 @@ Route::get('/', function () {
 });
 
 Route::resource('products', ProductController::class)->only(['index', 'show']);
+
+// Сейчас вход даёт laravel/ui: одна строка Auth::routes() сама создаёт
+// /login, /register, /logout и остальные адреса авторизации.
 Auth::routes();
+
+// Если laravel/ui нет, Auth::routes() убирают и пишут маршруты вручную.
+// Имя login обязательно: на него Laravel отправляет гостя с закрытых страниц.
+// use App\Http\Controllers\AuthController;
+// Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+// Route::post('/register', [AuthController::class, 'register']);
+// Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+// Route::post('/login', [AuthController::class, 'login']);
+// Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
